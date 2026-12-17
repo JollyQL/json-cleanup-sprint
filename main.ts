@@ -10,8 +10,9 @@ import { readFileSync } from 'node:fs';
 
 const records = JSON.parse(readFileSync(0, 'utf8'));
 
-// One pass: index the first record seen for each id. A Map keeps
-// insertion order and never overwrites, so first wins by construction.
+// One pass: index the first record seen for each id. A Map never
+// overwrites an existing key here, so the first record wins and a
+// duplicate carrying different data cannot replace it.
 const firstById = new Map();
 for (const record of records) {
   if (!firstById.has(record.id)) firstById.set(record.id, record);
